@@ -1,0 +1,1833 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greetings &amp; Parting Fun Quest - Grade 3</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(155deg, #e0f2fe 0%, #fef9c3 50%, #dcfce7 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-kid-title {
+      font-family: var(--font-display);
+      letter-spacing: 0.01em;
+    }
+
+    .btn-3d {
+      transition: transform 0.13s ease, box-shadow 0.13s ease, filter 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn-3d:hover:not(:disabled) {
+      filter: brightness(1.03);
+      transform: translateY(-2px);
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes wiggleSoft {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-4deg); }
+      75% { transform: rotate(4deg); }
+    }
+
+    .animate-wiggle {
+      animation: wiggleSoft 0.4s ease-in-out;
+    }
+
+    .soft-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .soft-scroll::-webkit-scrollbar-track {
+      background: #fef9c3;
+      border-radius: 999px;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: #facc15;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300 selection:text-slate-900">
+  <!-- Soft decorative background blobs -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="w-48 h-48 rounded-full bg-amber-300/35 blur-2xl absolute -top-12 -left-12"></div>
+    <div class="w-60 h-60 rounded-full bg-sky-300/35 blur-2xl absolute top-20 -right-14"></div>
+    <div class="w-56 h-56 rounded-full bg-emerald-300/35 blur-2xl absolute bottom-6 left-1/4"></div>
+  </div>
+
+  <!-- Main App Container -->
+  <div id="app" class="relative z-10 max-w-4xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 min-h-screen flex flex-col justify-between">
+    <!-- Top Header Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-2.5 bg-white/95 backdrop-blur border-2 border-amber-300 rounded-3xl px-3.5 sm:px-5 py-3 shadow-[0_6px_0_#fde047] mb-5">
+      <button
+        type="button"
+        id="btn-home"
+        class="flex items-center gap-2.5 text-left group focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300 rounded-2xl p-1"
+        title="Back to Home"
+      >
+        <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-2xl shadow-[0_3px_0_#c2410c] group-hover:scale-105 transition-transform">
+          👋
+        </span>
+        <div>
+          <span class="block font-kid-title text-lg sm:text-xl font-bold text-slate-800 leading-tight">
+            Hello &amp; Goodbye Quest!
+          </span>
+          <span class="block text-xs sm:text-sm font-extrabold text-sky-700">
+            30-Question Edition • Grade 3
+          </span>
+        </div>
+      </button>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Sound FX Toggle -->
+        <button
+          type="button"
+          id="btn-toggle-sfx"
+          class="btn-3d bg-violet-100 hover:bg-violet-200 text-violet-900 border border-violet-300 font-extrabold text-xs sm:text-sm px-3 py-2 rounded-2xl shadow-[0_3px_0_#8b5cf6] flex items-center gap-1"
+          title="Toggle cheerful sound effects"
+          aria-pressed="true"
+        >
+          <span id="sfx-icon">🔔</span>
+          <span id="sfx-label">SFX On</span>
+        </button>
+
+        <!-- Study Guide Button -->
+        <button
+          type="button"
+          id="btn-open-guide"
+          class="btn-3d bg-sky-400 hover:bg-sky-500 text-white font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-2xl shadow-[0_4px_0_#0284c7] flex items-center gap-1.5"
+        >
+          <span>📖</span>
+          <span>Study Guide</span>
+        </button>
+
+        <!-- Streak Badge -->
+        <div
+          id="streak-badge"
+          class="bg-orange-100 border-2 border-orange-300 text-orange-900 font-extrabold text-xs sm:text-sm px-3 py-2 rounded-2xl flex items-center gap-1 shadow-[0_3px_0_#fb923c]"
+          title="Answer streak"
+        >
+          <span>🔥</span>
+          <span id="streak-value">0</span>
+        </div>
+
+        <!-- Stars / Score Badge -->
+        <div
+          id="score-badge"
+          class="bg-amber-100 border-2 border-amber-400 text-amber-900 font-extrabold text-sm sm:text-base px-3.5 py-2 rounded-2xl flex items-center gap-1.5 shadow-[0_3px_0_#f59e0b]"
+          aria-label="Stars earned"
+        >
+          <span class="text-lg">⭐</span>
+          <span id="score-value">0</span>
+          <span id="score-total" class="text-xs text-amber-700 font-bold">/ 30</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Main Screen -->
+    <main id="main-content" class="flex-1 flex flex-col justify-center">
+      <!-- Rendered dynamically -->
+    </main>
+
+    <!-- Cheerful Footer -->
+    <footer class="mt-6 text-center text-xs sm:text-sm font-bold text-slate-600">
+      30 Fun English Challenges: <span class="text-sky-700">Greetings</span>, <span class="text-amber-700">How Are You?</span> &amp; <span class="text-emerald-700">Parting</span> with Budi &amp; Sita! 🌟
+    </footer>
+  </div>
+
+  <!-- Study Guide Modal (English phrases + Budi & Sita Dialogue + Optional Indonesian translation toggle) -->
+  <div
+    id="guide-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-xs p-3 sm:p-5"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="guide-modal-title"
+  >
+    <div class="bg-white border-4 border-amber-300 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-pop">
+      <!-- Modal Header -->
+      <div class="bg-gradient-to-r from-sky-400 via-amber-300 to-emerald-400 px-5 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl sm:text-3xl">📚</span>
+          <h2 id="guide-modal-title" class="font-kid-title text-xl sm:text-2xl font-bold text-slate-900">
+            Study Guide &amp; Budi &amp; Sita Dialogue
+          </h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="btn-toggle-id-notes"
+            class="btn-3d bg-white/95 hover:bg-amber-50 text-slate-800 font-extrabold text-xs px-3 py-2 rounded-xl border border-amber-400 shadow-[0_2px_0_#d97706]"
+            aria-pressed="true"
+          >
+            🇮🇩 ID Notes: On
+          </button>
+          <button
+            type="button"
+            id="btn-close-guide"
+            class="btn-3d bg-white hover:bg-rose-50 text-slate-800 font-extrabold w-10 h-10 rounded-2xl shadow-[0_3px_0_#cbd5e1] flex items-center justify-center text-lg"
+            aria-label="Close study guide"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-4 sm:p-6 overflow-y-auto soft-scroll space-y-6">
+        <!-- 1. Greetings & Time of Day -->
+        <section class="bg-sky-50 border-2 border-sky-200 rounded-3xl p-4 sm:p-5">
+          <h3 class="font-kid-title text-lg sm:text-xl font-bold text-sky-800 mb-3 flex items-center gap-2">
+            <span>🌅</span> 1. Greetings &amp; Time of Day
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-white rounded-2xl p-3.5 border border-sky-200 flex items-start justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-slate-800 text-base">Hello / Hi</p>
+                <p class="text-xs sm:text-sm text-slate-600 font-semibold">Friendly greeting anytime <span class="id-note text-sky-800">• <em>Halo / Hai</em></span></p>
+              </div>
+              <button type="button" data-speak="Hello! Hi!" class="speak-btn shrink-0 bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs px-3 py-2 rounded-xl transition">🔊 Listen</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-sky-200 flex items-start justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-slate-800 text-base">Good morning</p>
+                <p class="text-xs sm:text-sm text-slate-600 font-semibold">Morning until before noon <span class="id-note text-sky-800">• <em>Selamat pagi</em></span></p>
+              </div>
+              <button type="button" data-speak="Good morning" class="speak-btn shrink-0 bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs px-3 py-2 rounded-xl transition">🔊 Listen</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-sky-200 flex items-start justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-slate-800 text-base">Good afternoon</p>
+                <p class="text-xs sm:text-sm text-slate-600 font-semibold">Around noon until late afternoon <span class="id-note text-sky-800">• <em>Selamat siang/sore</em></span></p>
+              </div>
+              <button type="button" data-speak="Good afternoon" class="speak-btn shrink-0 bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs px-3 py-2 rounded-xl transition">🔊 Listen</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-sky-200 flex items-start justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-slate-800 text-base">Good evening</p>
+                <p class="text-xs sm:text-sm text-slate-600 font-semibold">Late afternoon / evening when meeting <span class="id-note text-sky-800">• <em>Selamat sore/malam</em></span></p>
+              </div>
+              <button type="button" data-speak="Good evening" class="speak-btn shrink-0 bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs px-3 py-2 rounded-xl transition">🔊 Listen</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-sky-200 sm:col-span-2 flex items-start justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-slate-800 text-base">Good night</p>
+                <p class="text-xs sm:text-sm text-slate-600 font-semibold">Said when saying bye at night or going to sleep <span class="id-note text-sky-800">• <em>Selamat malam (saat berpisah/tidur)</em></span></p>
+              </div>
+              <button type="button" data-speak="Good night" class="speak-btn shrink-0 bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs px-3 py-2 rounded-xl transition">🔊 Listen</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Asking How Someone Is & Replies -->
+        <section class="bg-amber-50 border-2 border-amber-200 rounded-3xl p-4 sm:p-5">
+          <h3 class="font-kid-title text-lg sm:text-xl font-bold text-amber-900 mb-3 flex items-center gap-2">
+            <span>😊</span> 2. Asking How You Are &amp; Replies
+          </h3>
+          <div class="space-y-3">
+            <div class="bg-white rounded-2xl p-3.5 border border-amber-200 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-slate-800 text-base">How are you? / How are you today?</p>
+                <p class="text-xs sm:text-sm text-slate-600 font-semibold">Asking about feelings <span class="id-note text-amber-900">• <em>Apa kabar? / Apa kabarmu hari ini?</em></span></p>
+              </div>
+              <button type="button" data-speak="How are you today?" class="speak-btn shrink-0 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs px-3 py-2 rounded-xl transition">🔊 Listen</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-amber-200 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-emerald-800 text-base">Reply: I'm fine, thank you. / I'm good. / I'm fine, too.</p>
+                <p class="text-xs sm:text-sm text-slate-600 font-semibold">Happy &amp; polite answers <span class="id-note text-emerald-900">• <em>Saya baik, terima kasih. / Saya baik. / Saya baik juga.</em></span></p>
+              </div>
+              <button type="button" data-speak="I'm fine, thank you. I'm good. I'm fine, too." class="speak-btn shrink-0 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs px-3 py-2 rounded-xl transition">🔊 Listen</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Parting (Saying Goodbye) -->
+        <section class="bg-emerald-50 border-2 border-emerald-200 rounded-3xl p-4 sm:p-5">
+          <h3 class="font-kid-title text-lg sm:text-xl font-bold text-emerald-900 mb-3 flex items-center gap-2">
+            <span>👋</span> 3. Parting (Saying Goodbye)
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-white rounded-2xl p-3.5 border border-emerald-200 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-slate-800 text-base">Goodbye / Bye</p>
+                <p class="text-xs sm:text-sm text-slate-600 font-semibold">Saying farewell <span class="id-note text-emerald-900">• <em>Selamat tinggal / Dadah</em></span></p>
+              </div>
+              <button type="button" data-speak="Goodbye! Bye!" class="speak-btn shrink-0 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs px-3 py-2 rounded-xl transition">🔊 Listen</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-emerald-200 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-slate-800 text-base">See you / See you later</p>
+                <p class="text-xs sm:text-sm text-slate-600 font-semibold">Until next time <span class="id-note text-emerald-900">• <em>Sampai jumpa / Sampai jumpa nanti</em></span></p>
+              </div>
+              <button type="button" data-speak="See you! See you later!" class="speak-btn shrink-0 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs px-3 py-2 rounded-xl transition">🔊 Listen</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-emerald-200 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-slate-800 text-base">Nice to meet you</p>
+                <p class="text-xs sm:text-sm text-slate-600 font-semibold">When meeting someone new <span class="id-note text-emerald-900">• <em>Senang bertemu denganmu</em></span></p>
+              </div>
+              <button type="button" data-speak="Nice to meet you" class="speak-btn shrink-0 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs px-3 py-2 rounded-xl transition">🔊 Listen</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-emerald-200 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-slate-800 text-base">Reply: Nice to meet you too.</p>
+                <p class="text-xs sm:text-sm text-slate-600 font-semibold">Polite reply <span class="id-note text-emerald-900">• <em>Senang bertemu denganmu juga.</em></span></p>
+              </div>
+              <button type="button" data-speak="Nice to meet you too." class="speak-btn shrink-0 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs px-3 py-2 rounded-xl transition">🔊 Listen</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Short Dialogue: Budi & Sita -->
+        <section class="bg-orange-50 border-2 border-orange-200 rounded-3xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-kid-title text-lg sm:text-xl font-bold text-orange-900 flex items-center gap-2">
+              <span>💬</span> 4. Short Dialogue: Budi &amp; Sita
+            </h3>
+            <button
+              type="button"
+              data-speak="Good morning, Sita. How are you today? Good morning, Budi. I'm fine, thank you. And you? I'm fine, too. See you at school! See you!"
+              class="speak-btn bg-orange-400 hover:bg-orange-500 text-white font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-[0_3px_0_#c2410c] transition"
+            >
+              🔊 Play Full Dialogue
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="bg-white rounded-2xl p-3.5 border border-orange-200 flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block bg-sky-100 text-sky-900 font-extrabold text-xs px-2.5 py-0.5 rounded-full mb-1">Budi</span>
+                <p class="font-bold text-slate-800">"Good morning, Sita. How are you today?"</p>
+                <p class="id-note text-xs text-slate-500 font-semibold mt-0.5">Selamat pagi, Sita. Apa kabarmu hari ini?</p>
+              </div>
+              <button type="button" data-speak="Good morning, Sita. How are you today?" class="speak-btn shrink-0 bg-orange-100 hover:bg-orange-200 text-orange-900 font-bold text-xs px-2.5 py-1.5 rounded-xl">🔊</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-orange-200 flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block bg-pink-100 text-pink-900 font-extrabold text-xs px-2.5 py-0.5 rounded-full mb-1">Sita</span>
+                <p class="font-bold text-slate-800">"Good morning, Budi. I'm fine, thank you. And you?"</p>
+                <p class="id-note text-xs text-slate-500 font-semibold mt-0.5">Selamat pagi, Budi. Aku baik, terima kasih. Dan kamu?</p>
+              </div>
+              <button type="button" data-speak="Good morning, Budi. I'm fine, thank you. And you?" class="speak-btn shrink-0 bg-orange-100 hover:bg-orange-200 text-orange-900 font-bold text-xs px-2.5 py-1.5 rounded-xl">🔊</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-orange-200 flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block bg-sky-100 text-sky-900 font-extrabold text-xs px-2.5 py-0.5 rounded-full mb-1">Budi</span>
+                <p class="font-bold text-slate-800">"I'm fine, too. See you at school!"</p>
+                <p class="id-note text-xs text-slate-500 font-semibold mt-0.5">Aku baik juga. Sampai jumpa di sekolah!</p>
+              </div>
+              <button type="button" data-speak="I'm fine, too. See you at school!" class="speak-btn shrink-0 bg-orange-100 hover:bg-orange-200 text-orange-900 font-bold text-xs px-2.5 py-1.5 rounded-xl">🔊</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-orange-200 flex items-start justify-between gap-3">
+              <div>
+                <span class="inline-block bg-pink-100 text-pink-900 font-extrabold text-xs px-2.5 py-0.5 rounded-full mb-1">Sita</span>
+                <p class="font-bold text-slate-800">"See you!"</p>
+                <p class="id-note text-xs text-slate-500 font-semibold mt-0.5">Sampai jumpa!</p>
+              </div>
+              <button type="button" data-speak="See you!" class="speak-btn shrink-0 bg-orange-100 hover:bg-orange-200 text-orange-900 font-bold text-xs px-2.5 py-1.5 rounded-xl">🔊</button>
+            </div>
+          </div>
+        </section>
+
+        <p id="speech-status" class="text-xs font-bold text-slate-500 text-center"></p>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-amber-50 border-t-2 border-amber-200 px-5 py-3.5 flex justify-end">
+        <button
+          type="button"
+          id="btn-guide-done"
+          class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-6 py-2.5 rounded-2xl shadow-[0_4px_0_#047857]"
+        >
+          Got It! Let's Play 👍
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ANIMATED SVG SCENE GENERATOR FOR GRADE 3 VISUAL CARDS
+    // =========================================================================
+    function renderSceneSvg(sceneType) {
+      switch (sceneType) {
+        case 'morning':
+          return `
+            <svg viewBox="0 0 140 86" class="w-32 h-20 shrink-0 rounded-2xl bg-gradient-to-b from-sky-200 via-amber-100 to-emerald-200 border-2 border-amber-300 shadow-xs" aria-hidden="true">
+              <circle cx="106" cy="28" r="15" fill="#facc15" class="animate-float"/>
+              <path d="M0 64 Q36 52 74 64 T140 60 L140 86 L0 86 Z" fill="#4ade80"/>
+              <path d="M18 32 Q28 24 38 32" stroke="#0284c7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M46 24 Q55 17 64 24" stroke="#0284c7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <circle cx="42" cy="56" r="8" fill="#fbbf24"/>
+              <rect x="35" y="64" width="14" height="14" rx="4" fill="#38bdf8"/>
+            </svg>
+          `;
+        case 'afternoon':
+          return `
+            <svg viewBox="0 0 140 86" class="w-32 h-20 shrink-0 rounded-2xl bg-gradient-to-b from-sky-300 to-emerald-200 border-2 border-sky-300 shadow-xs" aria-hidden="true">
+              <circle cx="72" cy="22" r="16" fill="#fb923c"/>
+              <circle cx="34" cy="28" r="9" fill="#ffffff" opacity="0.9"/>
+              <circle cx="43" cy="28" r="11" fill="#ffffff" opacity="0.9"/>
+              <circle cx="52" cy="29" r="8" fill="#ffffff" opacity="0.9"/>
+              <rect x="0" y="62" width="140" height="24" fill="#22c55e"/>
+              <rect x="96" y="38" width="28" height="26" rx="4" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
+              <polygon points="92,38 110,24 128,38" fill="#f87171"/>
+            </svg>
+          `;
+        case 'evening':
+          return `
+            <svg viewBox="0 0 140 86" class="w-32 h-20 shrink-0 rounded-2xl bg-gradient-to-b from-indigo-900 via-purple-700 to-orange-400 border-2 border-indigo-400 shadow-xs" aria-hidden="true">
+              <circle cx="105" cy="36" r="16" fill="#fb7185"/>
+              <circle cx="28" cy="20" r="2" fill="#fef08a"/>
+              <circle cx="62" cy="16" r="2.5" fill="#fef08a"/>
+              <circle cx="84" cy="24" r="1.8" fill="#ffffff"/>
+              <path d="M0 66 Q45 56 95 66 T140 62 L140 86 L0 86 Z" fill="#1e293b"/>
+            </svg>
+          `;
+        case 'night':
+          return `
+            <svg viewBox="0 0 140 86" class="w-32 h-20 shrink-0 rounded-2xl bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-800 border-2 border-indigo-500 shadow-xs" aria-hidden="true">
+              <path d="M104 18 A15 15 0 1 0 118 38 A12 12 0 1 1 104 18 Z" fill="#fde047" class="animate-float"/>
+              <circle cx="26" cy="22" r="2.2" fill="#fef08a"/>
+              <circle cx="54" cy="34" r="1.8" fill="#bae6fd"/>
+              <circle cx="76" cy="18" r="2.5" fill="#fef08a"/>
+              <rect x="20" y="54" width="64" height="18" rx="6" fill="#6366f1"/>
+              <rect x="24" y="48" width="22" height="10" rx="4" fill="#f8fafc"/>
+            </svg>
+          `;
+        case 'wave':
+          return `
+            <svg viewBox="0 0 140 86" class="w-32 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-100 via-sky-100 to-amber-100 border-2 border-emerald-300 shadow-xs" aria-hidden="true">
+              <circle cx="48" cy="34" r="12" fill="#fbbf24"/>
+              <path d="M32 72 Q48 52 64 72 Z" fill="#34d399"/>
+              <path d="M64 52 Q76 34 86 24" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" fill="none" class="animate-float"/>
+              <circle cx="96" cy="22" r="4" fill="#fb7185"/>
+              <circle cx="108" cy="32" r="3" fill="#38bdf8"/>
+            </svg>
+          `;
+        case 'friends':
+          return `
+            <svg viewBox="0 0 140 86" class="w-32 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-sky-100 via-pink-100 to-amber-100 border-2 border-pink-300 shadow-xs" aria-hidden="true">
+              <circle cx="46" cy="36" r="12" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
+              <path d="M28 72 Q46 54 64 72 Z" fill="#60a5fa"/>
+              <circle cx="94" cy="36" r="12" fill="#fbcfe8" stroke="#ec4899" stroke-width="2"/>
+              <path d="M76 72 Q94 54 112 72 Z" fill="#f472b6"/>
+              <text x="64" y="24" font-size="14" fill="#ef4444">♥</text>
+            </svg>
+          `;
+        default:
+          return `
+            <svg viewBox="0 0 140 86" class="w-32 h-20 shrink-0 rounded-2xl bg-gradient-to-br from-amber-100 to-sky-100 border-2 border-amber-300 shadow-xs" aria-hidden="true">
+              <polygon points="70,12 78,34 102,34 83,48 90,70 70,56 50,70 57,48 38,34 62,34" fill="#facc15" stroke="#eab308" stroke-width="2" class="animate-float"/>
+            </svg>
+          `;
+      }
+    }
+
+    // =========================================================================
+    // 30 GRADE 3 ENGLISH QUESTIONS ACROSS 4 PLAYABLE MINI-GAME MODES:
+    // 1. 'choice'   -> Quick Tap Choice (4 colorful cards + animated SVG scene)
+    // 2. 'builder'  -> Phrase Builder Chips (tap word/phrase chips in order)
+    // 3. 'dialogue' -> Dialogue Bubble (fill speech bubble in conversation)
+    // 4. 'odd'      -> Odd One Out / Spotter (tap the phrase that does NOT fit)
+    // =========================================================================
+    const QUESTIONS = [
+      // 1 - 6: Greetings & Time of Day
+      {
+        id: 1,
+        mode: 'choice',
+        modeLabel: 'Quick Tap Choice',
+        category: 'Greetings',
+        icon: '👋',
+        scene: 'friends',
+        prompt: 'Which friendly greeting can you say anytime you meet a friend?',
+        speechText: 'Hello! Hi!',
+        options: ['Hello / Hi', 'Good night', 'Goodbye', 'See you later'],
+        correctIndex: 0,
+        explanation: '"Hello" or "Hi" is a friendly greeting you can say anytime!'
+      },
+      {
+        id: 2,
+        mode: 'choice',
+        modeLabel: 'Quick Tap Choice',
+        category: 'Time Greetings',
+        icon: '🌅',
+        scene: 'morning',
+        prompt: 'The morning sun is rising at 7:00 AM. What greeting fits this time?',
+        speechText: 'Good morning',
+        options: ['Good night', 'Good morning', 'Good evening', 'Goodbye'],
+        correctIndex: 1,
+        explanation: 'In the morning before noon, we say "Good morning"!'
+      },
+      {
+        id: 3,
+        mode: 'dialogue',
+        modeLabel: 'Dialogue Bubble',
+        category: 'Time Greetings',
+        icon: '☀️',
+        scene: 'afternoon',
+        speaker: 'Budi',
+        avatar: '👦',
+        contextLine: 'It is 1:00 PM at school after lunch.',
+        bubbleBefore: 'Hi, Sita! It is lunchtime. ',
+        bubbleAfter: ' Ready for class?',
+        speechText: 'Good afternoon, Sita! Ready for class?',
+        options: ['Good afternoon!', 'Good night!', 'Good morning!', 'Nice to meet you too.'],
+        correctIndex: 0,
+        explanation: '"Good afternoon" fits around noon until late afternoon.'
+      },
+      {
+        id: 4,
+        mode: 'builder',
+        modeLabel: 'Phrase Builder',
+        category: 'Time Greetings',
+        icon: '🌇',
+        scene: 'evening',
+        prompt: 'Tap the chips in order to greet someone in the evening!',
+        speechText: 'Good evening',
+        tiles: ['evening', 'Good', 'night', 'morning'],
+        correctPhrase: 'Good evening',
+        explanation: 'Great job! "Good evening" is used when meeting in the late afternoon or evening.'
+      },
+      {
+        id: 5,
+        mode: 'choice',
+        modeLabel: 'Quick Tap Choice',
+        category: 'Good Night',
+        icon: '🌙',
+        scene: 'night',
+        prompt: 'You are getting into bed at 8:30 PM. What do you say before sleeping?',
+        speechText: 'Good night',
+        options: ['Good morning', 'Good afternoon', 'Good night', 'Hello'],
+        correctIndex: 2,
+        explanation: 'We say "Good night" when saying goodbye at night or going to sleep!'
+      },
+      {
+        id: 6,
+        mode: 'odd',
+        modeLabel: 'Odd One Out',
+        category: 'Time Greetings',
+        icon: '🔎',
+        scene: 'morning',
+        prompt: 'Which phrase is NOT a greeting for meeting someone at the start of the day?',
+        speechText: 'Good morning! Hello! Hi! Good night!',
+        options: ['Good morning', 'Hello', 'Hi', 'Good night'],
+        correctIndex: 3,
+        explanation: '"Good night" is for saying bye at night or going to bed, not a daytime greeting.'
+      },
+
+      // 7 - 12: Asking How Someone Is & Responses
+      {
+        id: 7,
+        mode: 'builder',
+        modeLabel: 'Phrase Builder',
+        category: 'Asking How Are You',
+        icon: '❓',
+        scene: 'friends',
+        prompt: 'Build the question to ask how your friend is doing today!',
+        speechText: 'How are you today?',
+        tiles: ['are', 'How', 'today?', 'you', 'bye'],
+        correctPhrase: 'How are you today?',
+        explanation: 'Awesome! "How are you today?" asks how someone is feeling today.'
+      },
+      {
+        id: 8,
+        mode: 'dialogue',
+        modeLabel: 'Dialogue Bubble',
+        category: 'Responses',
+        icon: '😊',
+        scene: 'friends',
+        speaker: 'Sita',
+        avatar: '👧',
+        contextLine: 'Budi asks Sita: "How are you today?"',
+        bubbleBefore: 'Sita smiles and says: "',
+        bubbleAfter: '"',
+        speechText: "I'm fine, thank you.",
+        options: [
+          "I'm fine, thank you.",
+          'See you later!',
+          'Good night!',
+          'Nice to meet you!'
+        ],
+        correctIndex: 0,
+        explanation: '"I\'m fine, thank you." is a polite and happy answer to "How are you?"'
+      },
+      {
+        id: 9,
+        mode: 'choice',
+        modeLabel: 'Quick Tap Choice',
+        category: 'Responses',
+        icon: '👍',
+        scene: 'friends',
+        prompt: 'Someone asks, "How are you?" Which short happy reply can you say?',
+        speechText: "I'm good.",
+        options: ["I'm good.", 'Goodbye!', 'Good evening!', 'See you later!'],
+        correctIndex: 0,
+        explanation: '"I\'m good." is a cheerful way to say you are doing well!'
+      },
+      {
+        id: 10,
+        mode: 'dialogue',
+        modeLabel: 'Dialogue Bubble',
+        category: 'Responses',
+        icon: '💬',
+        scene: 'friends',
+        speaker: 'Budi',
+        avatar: '👦',
+        contextLine: 'Sita says: "I\'m fine, thank you. And you?"',
+        bubbleBefore: 'Budi replies: "',
+        bubbleAfter: ' See you at school!"',
+        speechText: "I'm fine, too.",
+        options: [
+          "I'm fine, too.",
+          'Good night!',
+          'Nice to meet you.',
+          'Bye!'
+        ],
+        correctIndex: 0,
+        explanation: 'When someone asks "And you?" after saying they are fine, you can reply "I\'m fine, too."'
+      },
+      {
+        id: 11,
+        mode: 'odd',
+        modeLabel: 'Odd One Out',
+        category: 'How Are You & Replies',
+        icon: '🔎',
+        scene: 'friends',
+        prompt: 'Spot the odd one out! Which phrase does NOT answer "How are you?"',
+        speechText: "I'm fine, thank you. I'm good. I'm fine, too. Good night!",
+        options: ["I'm fine, thank you.", "I'm good.", "I'm fine, too.", 'Good night!'],
+        correctIndex: 3,
+        explanation: '"Good night!" is a night parting phrase, not an answer to "How are you?"'
+      },
+      {
+        id: 12,
+        mode: 'builder',
+        modeLabel: 'Phrase Builder',
+        category: 'Responses',
+        icon: '🧩',
+        scene: 'friends',
+        prompt: 'Put the word tiles in order to say a polite reply!',
+        speechText: "I'm fine, thank you.",
+        tiles: ['thank', "I'm", 'you.', 'fine,', 'bye'],
+        correctPhrase: "I'm fine, thank you.",
+        explanation: 'Super! "I\'m fine, thank you." is polite and clear.'
+      },
+
+      // 13 - 20: Parting (Goodbye, Bye, See you, See you later, Nice to meet you / too)
+      {
+        id: 13,
+        mode: 'choice',
+        modeLabel: 'Quick Tap Choice',
+        category: 'Parting',
+        icon: '👋',
+        scene: 'wave',
+        prompt: 'School is over and you wave to your friend. What do you say?',
+        speechText: 'Goodbye! Bye!',
+        options: ['Goodbye / Bye', 'Good morning', 'How are you?', "I'm good"],
+        correctIndex: 0,
+        explanation: '"Goodbye" or "Bye" is a friendly parting word when leaving!'
+      },
+      {
+        id: 14,
+        mode: 'builder',
+        modeLabel: 'Phrase Builder',
+        category: 'Parting',
+        icon: '⏳',
+        scene: 'wave',
+        prompt: 'Build the parting phrase that means "until we meet again later"!',
+        speechText: 'See you later',
+        tiles: ['you', 'See', 'later', 'morning'],
+        correctPhrase: 'See you later',
+        explanation: 'Nice! "See you" or "See you later" is used when you will meet again later.'
+      },
+      {
+        id: 15,
+        mode: 'choice',
+        modeLabel: 'Quick Tap Choice',
+        category: 'Parting',
+        icon: '👋',
+        scene: 'wave',
+        prompt: 'Which phrase is a short parting phrase meaning "until next time"?',
+        speechText: 'See you!',
+        options: ['See you!', 'Good afternoon!', 'How are you today?', "I'm fine, thank you."],
+        correctIndex: 0,
+        explanation: '"See you!" is a quick, cheerful parting phrase.'
+      },
+      {
+        id: 16,
+        mode: 'dialogue',
+        modeLabel: 'Dialogue Bubble',
+        category: 'Meeting Someone New',
+        icon: '🤝',
+        scene: 'friends',
+        speaker: 'Raka',
+        avatar: '🧒',
+        contextLine: 'You meet a new classmate named Raka for the first time.',
+        bubbleBefore: 'Raka says: "Hello! ',
+        bubbleAfter: '"',
+        speechText: 'Nice to meet you',
+        options: [
+          'Nice to meet you!',
+          'Good night!',
+          "I'm fine, too.",
+          'See you later!'
+        ],
+        correctIndex: 0,
+        explanation: 'We say "Nice to meet you" when meeting someone for the first time.'
+      },
+      {
+        id: 17,
+        mode: 'builder',
+        modeLabel: 'Phrase Builder',
+        category: 'Meeting Someone New',
+        icon: '🤝',
+        scene: 'friends',
+        prompt: 'Put the tiles in order to reply politely: "Nice to meet you ___."',
+        speechText: 'Nice to meet you too.',
+        tiles: ['to', 'Nice', 'you', 'meet', 'too.'],
+        correctPhrase: 'Nice to meet you too.',
+        explanation: 'Great! When someone says "Nice to meet you", you reply "Nice to meet you too."'
+      },
+      {
+        id: 18,
+        mode: 'dialogue',
+        modeLabel: 'Dialogue Bubble',
+        category: 'Meeting Someone New',
+        icon: '💬',
+        scene: 'friends',
+        speaker: 'Sita',
+        avatar: '👧',
+        contextLine: 'Dina says: "Nice to meet you, Sita!"',
+        bubbleBefore: 'Sita smiles and answers: "',
+        bubbleAfter: '"',
+        speechText: 'Nice to meet you too.',
+        options: [
+          'Nice to meet you too.',
+          'Good morning, Dina.',
+          'How are you today?',
+          'Goodbye, Dina.'
+        ],
+        correctIndex: 0,
+        explanation: '"Nice to meet you too." is the friendly reply to "Nice to meet you."'
+      },
+      {
+        id: 19,
+        mode: 'odd',
+        modeLabel: 'Odd One Out',
+        category: 'Parting',
+        icon: '🔎',
+        scene: 'wave',
+        prompt: 'Which one is NOT a parting phrase when saying goodbye?',
+        speechText: 'Goodbye! Bye! See you later! Good morning!',
+        options: ['Goodbye!', 'Bye!', 'See you later!', 'Good morning!'],
+        correctIndex: 3,
+        explanation: '"Good morning!" is a morning greeting, not a parting phrase.'
+      },
+      {
+        id: 20,
+        mode: 'choice',
+        modeLabel: 'Quick Tap Choice',
+        category: 'Parting',
+        icon: '🌙',
+        scene: 'night',
+        prompt: 'You are leaving your friend\'s house at 9:00 PM at night. What fits best?',
+        speechText: 'Good night! Bye!',
+        options: ['Good night! Bye!', 'Good morning!', 'How are you?', "I'm good."],
+        correctIndex: 0,
+        explanation: 'At night when parting or going to bed, we say "Good night!"'
+      },
+
+      // 21 - 26: Budi & Sita Short Dialogue Challenges
+      {
+        id: 21,
+        mode: 'dialogue',
+        modeLabel: 'Dialogue Bubble',
+        category: 'Budi & Sita Dialogue',
+        icon: '💬',
+        scene: 'morning',
+        speaker: 'Budi',
+        avatar: '👦',
+        contextLine: 'Line 1 of the Budi & Sita dialogue in the morning.',
+        bubbleBefore: 'Budi: "',
+        bubbleAfter: ' Sita. How are you today?"',
+        speechText: 'Good morning, Sita. How are you today?',
+        options: ['Good morning,', 'Good night,', 'Goodbye,', 'See you,'],
+        correctIndex: 0,
+        explanation: 'Budi starts the dialogue with: "Good morning, Sita. How are you today?"'
+      },
+      {
+        id: 22,
+        mode: 'dialogue',
+        modeLabel: 'Dialogue Bubble',
+        category: 'Budi & Sita Dialogue',
+        icon: '💬',
+        scene: 'morning',
+        speaker: 'Sita',
+        avatar: '👧',
+        contextLine: 'Line 2 of the Budi & Sita dialogue.',
+        bubbleBefore: 'Sita: "Good morning, Budi. ',
+        bubbleAfter: ' And you?"',
+        speechText: "Good morning, Budi. I'm fine, thank you. And you?",
+        options: [
+          "I'm fine, thank you.",
+          'See you at school!',
+          'Good night, Budi.',
+          'Nice to meet you too.'
+        ],
+        correctIndex: 1,
+        explanation: 'Sita replies: "Good morning, Budi. I\'m fine, thank you. And you?"'
+      },
+      {
+        id: 23,
+        mode: 'builder',
+        modeLabel: 'Phrase Builder',
+        category: 'Budi & Sita Dialogue',
+        icon: '🎒',
+        scene: 'wave',
+        prompt: 'Build Budi\'s parting phrase to Sita: "I\'m fine, too. ___"',
+        speechText: 'See you at school!',
+        tiles: ['at', 'See', 'school!', 'you', 'night'],
+        correctPhrase: 'See you at school!',
+        explanation: 'Way to go! Budi says: "I\'m fine, too. See you at school!"'
+      },
+      {
+        id: 24,
+        mode: 'choice',
+        modeLabel: 'Quick Tap Choice',
+        category: 'Budi & Sita Dialogue',
+        icon: '💬',
+        scene: 'wave',
+        prompt: 'How does Sita end the dialogue after Budi says "See you at school!"?',
+        speechText: 'See you!',
+        options: ['See you!', 'Good morning!', 'How are you?', 'Nice to meet you!'],
+        correctIndex: 0,
+        explanation: 'Sita answers happily at the end: "See you!"'
+      },
+      {
+        id: 25,
+        mode: 'odd',
+        modeLabel: 'Odd One Out',
+        category: 'Budi & Sita Dialogue',
+        icon: '🔎',
+        scene: 'friends',
+        prompt: 'Which line does NOT belong in the Budi & Sita morning dialogue?',
+        speechText: 'Good morning, Sita. How are you today? I\'m fine, thank you. Good night, Sita!',
+        options: [
+          'Good morning, Sita.',
+          'How are you today?',
+          "I'm fine, thank you.",
+          'Good night, Sita!'
+        ],
+        correctIndex: 3,
+        explanation: 'Budi and Sita greet in the morning and part with "See you at school!" / "See you!", not "Good night!"'
+      },
+      {
+        id: 26,
+        mode: 'builder',
+        modeLabel: 'Phrase Builder',
+        category: 'Budi & Sita Dialogue',
+        icon: '🧩',
+        scene: 'morning',
+        prompt: 'Tap the chips in order to form Budi\'s question to Sita!',
+        speechText: 'How are you today?',
+        tiles: ['you', 'How', 'today?', 'are', 'See'],
+        correctPhrase: 'How are you today?',
+        explanation: 'Awesome! Budi asks Sita: "How are you today?"'
+      },
+
+      // 27 - 30: Super Mix Finale
+      {
+        id: 27,
+        mode: 'choice',
+        modeLabel: 'Quick Tap Choice',
+        category: 'Super Mix',
+        icon: '🌇',
+        scene: 'evening',
+        prompt: 'You meet your neighbor at 6:15 PM in the evening. What should you say?',
+        speechText: 'Good evening',
+        options: ['Good evening', 'Good morning', 'Goodbye', "I'm fine, too."],
+        correctIndex: 0,
+        explanation: '"Good evening" is the right greeting when meeting in the evening.'
+      },
+      {
+        id: 28,
+        mode: 'dialogue',
+        modeLabel: 'Dialogue Bubble',
+        category: 'Super Mix',
+        icon: '☀️',
+        scene: 'afternoon',
+        speaker: 'Tono',
+        avatar: '👦',
+        contextLine: 'It is 2:00 PM at the park.',
+        bubbleBefore: 'Tono waves: "',
+        bubbleAfter: ' How are you today?"',
+        speechText: 'Good afternoon! How are you today?',
+        options: ['Good afternoon!', 'Good night!', 'See you later!', 'Nice to meet you too.'],
+        correctIndex: 0,
+        explanation: 'At 2:00 PM in the afternoon, "Good afternoon!" fits great.'
+      },
+      {
+        id: 29,
+        mode: 'builder',
+        modeLabel: 'Phrase Builder',
+        category: 'Super Mix',
+        icon: '👋',
+        scene: 'wave',
+        prompt: 'Build a friendly parting phrase with two words!',
+        speechText: 'See you',
+        tiles: ['you', 'See', 'morning', 'night'],
+        correctPhrase: 'See you',
+        explanation: 'Well done! "See you" is a super friendly parting phrase.'
+      },
+      {
+        id: 30,
+        mode: 'choice',
+        modeLabel: 'Quick Tap Choice',
+        category: 'Grand Finale #30',
+        icon: '🏆',
+        scene: 'friends',
+        prompt: 'Final Challenge! Which pair matches a greeting and a parting phrase?',
+        speechText: 'Hello! Goodbye!',
+        options: [
+          'Hello! -> Goodbye!',
+          'Goodbye! -> Good morning!',
+          'Good night! -> Hi!',
+          "I'm good. -> Good evening!"
+        ],
+        correctIndex: 0,
+        explanation: 'Bravo! You finished all 30 questions! "Hello!" greets someone, and "Goodbye!" says farewell.'
+      }
+    ];
+
+    // =========================================================================
+    // APP STATE & SOUND SYSTEM (WEB AUDIO API + SPEECH SYNTHESIS)
+    // =========================================================================
+    const state = {
+      screen: 'welcome', // 'welcome' | 'quiz' | 'result'
+      currentIndex: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      sfxEnabled: true,
+      idNotesEnabled: true,
+      builderSelected: [], // array of tile indices for current 'builder' question
+      answers: Array(QUESTIONS.length).fill(null) // { isCorrect, userAnswerText, correctAnswerText }
+    };
+
+    const mainContent = document.getElementById('main-content');
+    const scoreValueEl = document.getElementById('score-value');
+    const scoreTotalEl = document.getElementById('score-total');
+    const streakValueEl = document.getElementById('streak-value');
+    const guideModal = document.getElementById('guide-modal');
+    const speechStatusEl = document.getElementById('speech-status');
+
+    if (scoreTotalEl) {
+      scoreTotalEl.textContent = `/ ${QUESTIONS.length}`;
+    }
+
+    let audioCtx = null;
+    function getAudioContext() {
+      if (!state.sfxEnabled) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) {
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playChime(type = 'pop') {
+      if (!state.sfxEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'tryAgain') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(330, now);
+          osc.frequency.linearRampToValueAtTime(277.18, now + 0.18);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else {
+          // Soft pop for tapping chips / buttons
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(587.33, now + 0.07);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        }
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function speakEnglish(text, buttonEl = null) {
+      try {
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          showSpeechNotice('Voice audio is not supported on this device, but you can read and practice the phrases!');
+          return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        utterance.pitch = 1.06;
+
+        const voices = window.speechSynthesis.getVoices();
+        const englishVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        if (englishVoice) {
+          utterance.voice = englishVoice;
+        }
+
+        if (buttonEl) {
+          const originalLabel = buttonEl.dataset.originalLabel || buttonEl.innerHTML;
+          buttonEl.dataset.originalLabel = originalLabel;
+          buttonEl.innerHTML = '🔉 Speaking...';
+          buttonEl.classList.add('ring-2', 'ring-amber-400');
+
+          utterance.onend = () => {
+            buttonEl.innerHTML = originalLabel;
+            buttonEl.classList.remove('ring-2', 'ring-amber-400');
+          };
+          utterance.onerror = () => {
+            buttonEl.innerHTML = originalLabel;
+            buttonEl.classList.remove('ring-2', 'ring-amber-400');
+          };
+        }
+
+        if (speechStatusEl) {
+          speechStatusEl.textContent = `Listening to: "${text}"`;
+        }
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        showSpeechNotice('Could not play voice audio right now. Keep going with the text!');
+      }
+    }
+
+    function showSpeechNotice(msg) {
+      if (speechStatusEl) {
+        speechStatusEl.textContent = msg;
+      }
+      const inlineNotice = document.getElementById('inline-speech-notice');
+      if (inlineNotice) {
+        inlineNotice.textContent = msg;
+        inlineNotice.classList.remove('hidden');
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    // =========================================================================
+    // HEADER CONTROLS & STUDY GUIDE MODAL
+    // =========================================================================
+    const btnToggleSfx = document.getElementById('btn-toggle-sfx');
+    const sfxIcon = document.getElementById('sfx-icon');
+    const sfxLabel = document.getElementById('sfx-label');
+    const btnToggleIdNotes = document.getElementById('btn-toggle-id-notes');
+
+    btnToggleSfx.addEventListener('click', () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      btnToggleSfx.setAttribute('aria-pressed', String(state.sfxEnabled));
+      if (state.sfxEnabled) {
+        sfxIcon.textContent = '🔔';
+        sfxLabel.textContent = 'SFX On';
+        playChime('pop');
+      } else {
+        sfxIcon.textContent = '🔕';
+        sfxLabel.textContent = 'SFX Off';
+      }
+    });
+
+    function syncIdNotesVisibility() {
+      document.querySelectorAll('.id-note').forEach((el) => {
+        el.classList.toggle('hidden', !state.idNotesEnabled);
+      });
+      if (btnToggleIdNotes) {
+        btnToggleIdNotes.setAttribute('aria-pressed', String(state.idNotesEnabled));
+        btnToggleIdNotes.textContent = state.idNotesEnabled ? '🇮🇩 ID Notes: On' : '🇮🇩 ID Notes: Off';
+      }
+    }
+
+    btnToggleIdNotes.addEventListener('click', () => {
+      playChime('pop');
+      state.idNotesEnabled = !state.idNotesEnabled;
+      syncIdNotesVisibility();
+    });
+
+    function openGuideModal() {
+      playChime('pop');
+      syncIdNotesVisibility();
+      guideModal.classList.remove('hidden');
+      guideModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeGuideModal() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      guideModal.classList.add('hidden');
+      guideModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    document.getElementById('btn-open-guide').addEventListener('click', openGuideModal);
+    document.getElementById('btn-close-guide').addEventListener('click', closeGuideModal);
+    document.getElementById('btn-guide-done').addEventListener('click', closeGuideModal);
+
+    guideModal.addEventListener('click', (e) => {
+      if (e.target === guideModal) {
+        closeGuideModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !guideModal.classList.contains('hidden')) {
+        closeGuideModal();
+      }
+    });
+
+    document.querySelectorAll('.speak-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const phrase = btn.getAttribute('data-speak');
+        speakEnglish(phrase, btn);
+      });
+    });
+
+    // =========================================================================
+    // GAME STATE & SCREEN RENDERERS
+    // =========================================================================
+    function updateHudBadges() {
+      scoreValueEl.textContent = String(state.score);
+      streakValueEl.textContent = String(state.streak);
+    }
+
+    function resetGame(startImmediately = false) {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      state.currentIndex = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.builderSelected = [];
+      state.answers = Array(QUESTIONS.length).fill(null);
+      state.screen = startImmediately ? 'quiz' : 'welcome';
+      updateHudBadges();
+      render();
+    }
+
+    document.getElementById('btn-home').addEventListener('click', () => {
+      playChime('pop');
+      resetGame(false);
+    });
+
+    function render() {
+      updateHudBadges();
+      if (state.screen === 'welcome') {
+        renderWelcomeScreen();
+      } else if (state.screen === 'quiz') {
+        renderQuizScreen();
+      } else if (state.screen === 'result') {
+        renderResultScreen();
+      }
+    }
+
+    // 1. WELCOME SCREEN
+    function renderWelcomeScreen() {
+      mainContent.innerHTML = `
+        <section class="bg-white/95 border-4 border-amber-300 rounded-3xl p-5 sm:p-8 shadow-[0_10px_0_#facc15] animate-pop">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 bg-emerald-100 border border-emerald-300 text-emerald-900 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full">
+                <span>🎮</span>
+                <span>4 Fun Mini-Games • 30 English Questions</span>
+              </div>
+
+              <h1 class="font-kid-title text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-800 leading-tight">
+                Hello &amp; Goodbye Quest! <span class="inline-block animate-float">🌟</span>
+              </h1>
+
+              <p class="text-base sm:text-lg font-bold text-slate-600 leading-relaxed">
+                Welcome, Grade 3 Explorer! Play 30 English challenges across four fun modes with <span class="text-sky-700 font-extrabold">Budi</span> &amp; <span class="text-pink-600 font-extrabold">Sita</span>!
+              </p>
+
+              <!-- 4 Playable Mini-Game Modes -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3">
+                  <p class="font-extrabold text-sky-900 text-sm">⚡ 1. Quick Tap Choice</p>
+                  <p class="text-xs font-bold text-slate-600 mt-0.5">Pick the matching greeting or parting phrase</p>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3">
+                  <p class="font-extrabold text-amber-900 text-sm">🧩 2. Phrase Builder</p>
+                  <p class="text-xs font-bold text-slate-600 mt-0.5">Tap word chips in order to form phrases</p>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3">
+                  <p class="font-extrabold text-emerald-900 text-sm">💬 3. Dialogue Bubble</p>
+                  <p class="text-xs font-bold text-slate-600 mt-0.5">Complete speech bubbles in short chats</p>
+                </div>
+                <div class="bg-violet-50 border-2 border-violet-200 rounded-2xl p-3">
+                  <p class="font-extrabold text-violet-900 text-sm">🔎 4. Odd One Out</p>
+                  <p class="text-xs font-bold text-slate-600 mt-0.5">Spot the phrase that does not fit</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <button
+                  type="button"
+                  id="btn-start-game"
+                  class="btn-3d flex-1 bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white font-kid-title font-bold text-xl px-6 py-4 rounded-2xl shadow-[0_6px_0_#047857] flex items-center justify-center gap-2.5"
+                >
+                  <span>🚀</span>
+                  <span>Start 30-Question Quest</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="btn-welcome-guide"
+                  class="btn-3d bg-sky-400 hover:bg-sky-500 text-white font-extrabold text-base px-5 py-4 rounded-2xl shadow-[0_6px_0_#0284c7] flex items-center justify-center gap-2"
+                >
+                  <span>📖</span>
+                  <span>Study Guide</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Budi & Sita Mini Preview Card -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-amber-100 via-sky-100 to-emerald-100 border-2 border-amber-300 rounded-3xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-kid-title font-bold text-lg text-slate-800">🎭 Budi &amp; Sita</span>
+                <button
+                  type="button"
+                  id="btn-preview-dialog-audio"
+                  class="btn-3d bg-white hover:bg-amber-50 text-amber-900 font-extrabold text-xs px-3 py-1.5 rounded-xl border border-amber-300 shadow-[0_2px_0_#f59e0b]"
+                >
+                  🔊 Listen
+                </button>
+              </div>
+
+              <div class="bg-white/95 rounded-2xl p-3 border border-sky-200">
+                <span class="text-xs font-extrabold text-sky-700">👦 Budi:</span>
+                <p class="font-bold text-slate-800 text-sm">"Good morning, Sita. How are you today?"</p>
+              </div>
+
+              <div class="bg-white/95 rounded-2xl p-3 border border-pink-200">
+                <span class="text-xs font-extrabold text-pink-700">👧 Sita:</span>
+                <p class="font-bold text-slate-800 text-sm">"Good morning, Budi. I'm fine, thank you. And you?"</p>
+              </div>
+
+              <div class="bg-white/95 rounded-2xl p-3 border border-emerald-200">
+                <span class="text-xs font-extrabold text-emerald-700">👦 Budi &amp; 👧 Sita:</span>
+                <p class="font-bold text-slate-800 text-sm">"I'm fine, too. See you at school!" — "See you!"</p>
+              </div>
+
+              <p id="inline-speech-notice" class="hidden text-xs font-bold text-amber-900 bg-amber-200/80 rounded-xl p-2"></p>
+            </div>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('btn-start-game').addEventListener('click', () => {
+        playChime('correct');
+        resetGame(true);
+      });
+
+      document.getElementById('btn-welcome-guide').addEventListener('click', openGuideModal);
+
+      document.getElementById('btn-preview-dialog-audio').addEventListener('click', (e) => {
+        speakEnglish(
+          "Good morning, Sita. How are you today? Good morning, Budi. I'm fine, thank you. And you? I'm fine, too. See you at school! See you!",
+          e.currentTarget
+        );
+      });
+    }
+
+    // 2. QUIZ SCREEN (SUPPORTS CHOICE, DIALOGUE BUBBLE, PHRASE BUILDER, AND ODD ONE OUT)
+    function renderQuizScreen() {
+      const q = QUESTIONS[state.currentIndex];
+      const existingAnswer = state.answers[state.currentIndex];
+      const isAnswered = existingAnswer !== null;
+      const questionNumber = state.currentIndex + 1;
+      const progressPercent = Math.round((questionNumber / QUESTIONS.length) * 100);
+
+      let interactiveAreaHtml = '';
+
+      if (q.mode === 'choice' || q.mode === 'dialogue' || q.mode === 'odd') {
+        const optionLetters = ['A', 'B', 'C', 'D'];
+
+        const dialogueBubbleBox =
+          q.mode === 'dialogue'
+            ? `
+              <div class="bg-white border-2 border-amber-200 rounded-3xl p-4 mb-4 shadow-xs">
+                <p class="text-xs font-extrabold text-slate-500 mb-2">${q.avatar} ${escapeHtml(q.speaker)} • ${escapeHtml(q.contextLine)}</p>
+                <div class="flex items-start gap-3">
+                  <span class="text-3xl shrink-0">${q.avatar}</span>
+                  <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl rounded-tl-none px-4 py-3 flex-1">
+                    <p class="font-bold text-slate-800 text-sm sm:text-base leading-relaxed">
+                      ${escapeHtml(q.bubbleBefore)}<span class="inline-block bg-sky-200 text-sky-950 font-extrabold px-2.5 py-0.5 rounded-lg mx-0.5">${
+                        isAnswered ? escapeHtml(q.options[q.correctIndex]) : '_____'
+                      }</span>${escapeHtml(q.bubbleAfter)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            `
+            : '';
+
+        const optionsHtml = q.options
+          .map((opt, idx) => {
+            let cardStyle =
+              'bg-white hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-400 text-slate-800 shadow-[0_4px_0_#cbd5e1]';
+            let badgeStyle = 'bg-sky-100 text-sky-800 border border-sky-300';
+            let statusIcon = '';
+
+            if (isAnswered) {
+              if (idx === q.correctIndex) {
+                cardStyle =
+                  'bg-emerald-100 border-3 border-emerald-500 text-emerald-950 shadow-[0_4px_0_#059669]';
+                badgeStyle = 'bg-emerald-500 text-white';
+                statusIcon = '<span class="text-xl font-extrabold">✅</span>';
+              } else if (idx === existingAnswer.selectedIndex && !existingAnswer.isCorrect) {
+                cardStyle =
+                  'bg-rose-100 border-3 border-rose-400 text-rose-950 shadow-[0_4px_0_#e11d48]';
+                badgeStyle = 'bg-rose-500 text-white';
+                statusIcon = '<span class="text-xl font-extrabold">❌</span>';
+              } else {
+                cardStyle = 'bg-slate-50 border-2 border-slate-200 text-slate-500 opacity-75';
+                badgeStyle = 'bg-slate-200 text-slate-600';
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                data-option-index="${idx}"
+                ${isAnswered ? 'disabled' : ''}
+                class="option-btn btn-3d w-full text-left rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3 transition ${cardStyle} ${isAnswered ? 'cursor-default' : 'cursor-pointer'}"
+              >
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center shrink-0 ${badgeStyle}">
+                    ${optionLetters[idx]}
+                  </span>
+                  <span class="font-extrabold text-base sm:text-lg leading-snug">
+                    ${escapeHtml(opt)}
+                  </span>
+                </div>
+                ${statusIcon}
+              </button>
+            `;
+          })
+          .join('');
+
+        interactiveAreaHtml = `
+          ${dialogueBubbleBox}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
+            ${optionsHtml}
+          </div>
+        `;
+      } else if (q.mode === 'builder') {
+        const builtWords = isAnswered
+          ? q.correctPhrase.split(' ')
+          : state.builderSelected.map(i => q.tiles[i]);
+
+        const builtSentencePreview = builtWords.length > 0
+          ? builtWords.map(w => `<span class="inline-block bg-amber-300 text-slate-900 font-extrabold px-3 py-1.5 rounded-xl border-2 border-amber-500 shadow-[0_2px_0_#d97706]">${escapeHtml(w)}</span>`).join(' ')
+          : '<span class="text-slate-400 font-bold text-sm sm:text-base">Tap word chips below to build the phrase...</span>';
+
+        const wordBankHtml = q.tiles
+          .map((word, tileIdx) => {
+            const isUsed = !isAnswered && state.builderSelected.includes(tileIdx);
+            return `
+              <button
+                type="button"
+                data-tile-index="${tileIdx}"
+                ${isAnswered || isUsed ? 'disabled' : ''}
+                class="tile-btn btn-3d px-4 py-3 rounded-2xl font-extrabold text-base sm:text-lg border-2 transition ${
+                  isUsed
+                    ? 'bg-slate-100 border-slate-200 text-slate-300 opacity-50 cursor-default'
+                    : 'bg-white hover:bg-amber-50 border-sky-300 text-slate-800 shadow-[0_4px_0_#38bdf8] cursor-pointer'
+                }"
+              >
+                ${escapeHtml(word)}
+              </button>
+            `;
+          })
+          .join('');
+
+        const builderControlsHtml = !isAnswered
+          ? `
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  id="btn-undo-tile"
+                  ${state.builderSelected.length === 0 ? 'disabled' : ''}
+                  class="btn-3d bg-amber-100 hover:bg-amber-200 disabled:opacity-45 text-amber-950 border border-amber-300 font-extrabold text-sm px-4 py-2.5 rounded-2xl shadow-[0_3px_0_#f59e0b]"
+                >
+                  ⬅ Undo
+                </button>
+                <button
+                  type="button"
+                  id="btn-clear-tiles"
+                  ${state.builderSelected.length === 0 ? 'disabled' : ''}
+                  class="btn-3d bg-slate-200 hover:bg-slate-300 disabled:opacity-45 text-slate-800 font-extrabold text-sm px-4 py-2.5 rounded-2xl shadow-[0_3px_0_#94a3b8]"
+                >
+                  ↺ Clear
+                </button>
+              </div>
+
+              <button
+                type="button"
+                id="btn-check-phrase"
+                ${state.builderSelected.length === 0 ? 'disabled' : ''}
+                class="btn-3d bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 disabled:opacity-45 text-white font-kid-title font-bold text-lg px-6 py-3 rounded-2xl shadow-[0_4px_0_#047857]"
+              >
+                ✨ Check Phrase
+              </button>
+            </div>
+          `
+          : '';
+
+        interactiveAreaHtml = `
+          <div class="space-y-4">
+            <!-- Built Phrase Tray -->
+            <div class="bg-amber-50/90 border-2 border-dashed border-amber-400 rounded-3xl p-4 min-h-[72px] flex flex-wrap items-center gap-2">
+              ${builtSentencePreview}
+            </div>
+
+            <!-- Word Tiles Bank -->
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              ${wordBankHtml}
+            </div>
+
+            ${builderControlsHtml}
+          </div>
+        `;
+      }
+
+      const feedbackHtml = isAnswered
+        ? `
+          <div class="mt-5 rounded-3xl p-4 sm:p-5 border-2 animate-pop ${
+            existingAnswer.isCorrect
+              ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
+              : 'bg-amber-50 border-amber-400 text-amber-950'
+          }">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <p class="font-kid-title text-lg sm:text-xl font-bold flex items-center gap-2">
+                  <span>${
+                    existingAnswer.isCorrect
+                      ? state.streak >= 3
+                        ? `🔥 ${state.streak}x Streak! Awesome Job! (+1 ⭐)`
+                        : '🎉 Yay! Great Job! (+1 ⭐)'
+                      : '💖 Good Try! Keep Smiling — Here Is a Clue:'
+                  }</span>
+                </p>
+                <p class="font-bold text-sm sm:text-base leading-relaxed">
+                  ${escapeHtml(q.explanation)}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                id="btn-next-question"
+                class="btn-3d shrink-0 bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-kid-title font-bold text-lg px-6 py-3.5 rounded-2xl shadow-[0_5px_0_#1d4ed8] flex items-center justify-center gap-2"
+              >
+                <span>${state.currentIndex === QUESTIONS.length - 1 ? 'See Celebration' : 'Next Question'}</span>
+                <span>➡️</span>
+              </button>
+            </div>
+          </div>
+        `
+        : '';
+
+      mainContent.innerHTML = `
+        <section class="bg-white/95 border-4 border-sky-300 rounded-3xl p-5 sm:p-7 shadow-[0_10px_0_#7dd3fc] animate-pop">
+          <!-- Progress & Mode Badges -->
+          <div class="mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-extrabold text-sm sm:text-base text-sky-900 bg-sky-100 border border-sky-300 px-3.5 py-1 rounded-full">
+                  Question ${questionNumber} of ${QUESTIONS.length}
+                </span>
+                <span class="font-extrabold text-xs sm:text-sm text-violet-900 bg-violet-100 border border-violet-300 px-3 py-1 rounded-full">
+                  🎮 ${escapeHtml(q.modeLabel)}
+                </span>
+              </div>
+              <span class="font-extrabold text-xs sm:text-sm text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full">
+                ${q.icon} ${escapeHtml(q.category)}
+              </span>
+            </div>
+
+            <div class="w-full h-4 bg-slate-100 border-2 border-slate-200 rounded-full overflow-hidden">
+              <div
+                class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-500 rounded-full transition-all duration-300"
+                style="width: ${progressPercent}%"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Prompt, Animated SVG Scene & Listen Button -->
+          <div class="bg-sky-50/75 border-2 border-sky-100 rounded-3xl p-4 sm:p-5 mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700">
+                Challenge
+              </span>
+              <button
+                type="button"
+                id="btn-speak-question"
+                class="btn-3d bg-amber-300 hover:bg-amber-400 text-amber-950 font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-[0_3px_0_#d97706] flex items-center gap-1.5"
+                title="Listen to English pronunciation hint"
+              >
+                <span>🔊</span>
+                <span>Listen Hint</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              ${renderSceneSvg(q.scene)}
+              <p class="font-kid-title text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
+                ${escapeHtml(q.prompt)}
+              </p>
+            </div>
+
+            <p id="inline-speech-notice" class="hidden mt-2 text-xs font-bold text-amber-900 bg-amber-200/80 rounded-xl p-2"></p>
+          </div>
+
+          <!-- Interactive Mini-Game Area -->
+          ${interactiveAreaHtml}
+
+          <!-- Feedback Box -->
+          ${feedbackHtml}
+        </section>
+      `;
+
+      // Attach listeners
+      document.getElementById('btn-speak-question').addEventListener('click', (e) => {
+        speakEnglish(q.speechText, e.currentTarget);
+      });
+
+      if (!isAnswered) {
+        if (q.mode === 'choice' || q.mode === 'dialogue' || q.mode === 'odd') {
+          document.querySelectorAll('.option-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const selectedIdx = Number(btn.getAttribute('data-option-index'));
+              const isCorrect = selectedIdx === q.correctIndex;
+              recordAnswer(isCorrect, q.options[selectedIdx], q.options[q.correctIndex], selectedIdx);
+            });
+          });
+        } else if (q.mode === 'builder') {
+          document.querySelectorAll('.tile-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const tileIdx = Number(btn.getAttribute('data-tile-index'));
+              if (!state.builderSelected.includes(tileIdx)) {
+                playChime('pop');
+                state.builderSelected.push(tileIdx);
+                render();
+              }
+            });
+          });
+
+          const undoBtn = document.getElementById('btn-undo-tile');
+          if (undoBtn) {
+            undoBtn.addEventListener('click', () => {
+              if (state.builderSelected.length > 0) {
+                playChime('pop');
+                state.builderSelected.pop();
+                render();
+              }
+            });
+          }
+
+          const clearBtn = document.getElementById('btn-clear-tiles');
+          if (clearBtn) {
+            clearBtn.addEventListener('click', () => {
+              playChime('pop');
+              state.builderSelected = [];
+              render();
+            });
+          }
+
+          const checkBtn = document.getElementById('btn-check-phrase');
+          if (checkBtn) {
+            checkBtn.addEventListener('click', () => {
+              const builtStr = state.builderSelected.map(i => q.tiles[i]).join(' ');
+              const isCorrect = builtStr === q.correctPhrase;
+              recordAnswer(isCorrect, builtStr, q.correctPhrase, null);
+            });
+          }
+        }
+      } else {
+        document.getElementById('btn-next-question').addEventListener('click', () => {
+          playChime('pop');
+          if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+          state.builderSelected = [];
+          if (state.currentIndex < QUESTIONS.length - 1) {
+            state.currentIndex += 1;
+            render();
+          } else {
+            state.screen = 'result';
+            render();
+          }
+        });
+      }
+    }
+
+    function recordAnswer(isCorrect, userAnswerText, correctAnswerText, selectedIndex = null) {
+      if (state.answers[state.currentIndex] !== null) return;
+
+      state.answers[state.currentIndex] = {
+        isCorrect,
+        userAnswerText,
+        correctAnswerText,
+        selectedIndex
+      };
+
+      if (isCorrect) {
+        state.score += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) {
+          state.bestStreak = state.streak;
+        }
+        playChime('correct');
+      } else {
+        state.streak = 0;
+        playChime('tryAgain');
+      }
+
+      render();
+    }
+
+    // 3. FINAL CELEBRATION & REVIEW SCREEN
+    function renderResultScreen() {
+      const total = QUESTIONS.length;
+      const score = state.score;
+      const percentage = Math.round((score / total) * 100);
+
+      let badgeEmoji = '🌟';
+      let titleText = 'Super Job!';
+      let messageText = 'You finished all 30 Greetings & Parting challenges!';
+      let accentClass = 'from-amber-400 to-orange-400';
+
+      if (score === total) {
+        badgeEmoji = '🏆';
+        titleText = 'Champion! All 30 Stars!';
+        messageText = 'Amazing! You know greetings, asking how someone is, parting phrases, and Budi & Sita\'s dialogue like a pro!';
+        accentClass = 'from-amber-400 via-yellow-300 to-emerald-400';
+      } else if (score >= 22) {
+        badgeEmoji = '🎉';
+        titleText = 'Awesome Explorer! Great Score!';
+        messageText = 'You got most of them right! Check the review below and play again for even more stars!';
+        accentClass = 'from-emerald-400 to-sky-400';
+      } else if (score >= 12) {
+        badgeEmoji = '😊';
+        titleText = 'Good Effort! Keep Practicing!';
+        messageText = 'You are getting the hang of it! Open the Study Guide or play again to practice more.';
+        accentClass = 'from-sky-400 to-amber-300';
+      } else {
+        badgeEmoji = '🌱';
+        titleText = 'Keep Going, Superstar!';
+        messageText = 'Every try helps you learn! Check the Study Guide with Budi & Sita and try another round!';
+        accentClass = 'from-orange-300 to-amber-300';
+      }
+
+      const reviewItemsHtml = QUESTIONS.map((q, idx) => {
+        const ans = state.answers[idx];
+        const isCorrect = ans && ans.isCorrect;
+
+        return `
+          <div class="rounded-2xl p-3.5 border-2 ${
+            isCorrect
+              ? 'bg-emerald-50/80 border-emerald-200'
+              : 'bg-rose-50/80 border-rose-200'
+          }">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-extrabold text-slate-800 text-sm sm:text-base">
+                ${idx + 1}. ${escapeHtml(q.prompt)}
+              </p>
+              <span class="shrink-0 font-extrabold text-xs px-2.5 py-1 rounded-full ${
+                isCorrect
+                  ? 'bg-emerald-500 text-white'
+                  : 'bg-rose-500 text-white'
+              }">
+                ${isCorrect ? '✓ Correct' : '💖 Try Again'}
+              </span>
+            </div>
+            <div class="mt-2 text-xs sm:text-sm font-bold space-y-1">
+              ${
+                !isCorrect && ans
+                  ? `<p class="text-rose-800">Your answer: <span class="underline">${escapeHtml(ans.userAnswerText)}</span></p>`
+                  : ''
+              }
+              <p class="text-emerald-900">Answer: <span>${escapeHtml(ans ? ans.correctAnswerText : q.correctPhrase || q.options[q.correctIndex])}</span></p>
+              <p class="text-slate-600 font-semibold">${escapeHtml(q.explanation)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      mainContent.innerHTML = `
+        <section class="bg-white/95 border-4 border-amber-300 rounded-3xl p-5 sm:p-8 shadow-[0_10px_0_#facc15] animate-pop space-y-6">
+          <div class="bg-gradient-to-r ${accentClass} rounded-3xl p-6 text-center text-slate-900 shadow-inner">
+            <div class="text-5xl sm:text-6xl mb-2 animate-float">${badgeEmoji}</div>
+            <h2 class="font-kid-title text-2xl sm:text-4xl font-bold">${titleText}</h2>
+            <p class="font-bold text-sm sm:text-base max-w-2xl mx-auto mt-2">${messageText}</p>
+
+            <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-4 bg-white/95 px-6 py-3.5 rounded-2xl border-2 border-white shadow">
+              <div class="flex items-center gap-1.5">
+                <span class="text-2xl">⭐</span>
+                <span class="font-kid-title text-2xl sm:text-3xl font-bold text-amber-600">${score} / ${total}</span>
+              </div>
+              <span class="h-6 w-0.5 bg-slate-200 hidden sm:inline-block"></span>
+              <span class="font-extrabold text-sm sm:text-base text-slate-700">
+                Score: ${percentage}%
+              </span>
+              <span class="h-6 w-0.5 bg-slate-200 hidden sm:inline-block"></span>
+              <span class="font-extrabold text-sm sm:text-base text-orange-700">
+                🔥 Best Streak: ${state.bestStreak}
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <button
+              type="button"
+              id="btn-play-again"
+              class="btn-3d bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white font-kid-title font-bold text-lg px-6 py-3.5 rounded-2xl shadow-[0_5px_0_#047857] flex items-center justify-center gap-2"
+            >
+              <span>🔄</span>
+              <span>Play Again</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-result-guide"
+              class="btn-3d bg-sky-400 hover:bg-sky-500 text-white font-extrabold text-base px-6 py-3.5 rounded-2xl shadow-[0_5px_0_#0284c7] flex items-center justify-center gap-2"
+            >
+              <span>📖</span>
+              <span>Open Study Guide</span>
+            </button>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <h3 class="font-kid-title text-xl font-bold text-slate-800 flex items-center gap-2">
+              <span>📝</span>
+              <span>All 30 Questions Review</span>
+            </h3>
+            <div class="space-y-2.5 max-h-[420px] overflow-y-auto soft-scroll pr-1">
+              ${reviewItemsHtml}
+            </div>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('btn-play-again').addEventListener('click', () => {
+        playChime('correct');
+        resetGame(true);
+      });
+
+      document.getElementById('btn-result-guide').addEventListener('click', openGuideModal);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    render();
+  </script>
+</body>
+</html>
